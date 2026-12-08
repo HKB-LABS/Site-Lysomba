@@ -197,6 +197,14 @@ export default function Landing({ locale }: { locale: Locale }) {
       <section className="relative overflow-hidden bg-[radial-gradient(700px_520px_at_78%_40%,rgba(75,87,216,0.12),transparent_70%),radial-gradient(520px_380px_at_4%_100%,rgba(181,230,25,0.14),transparent_70%)] pb-[150px] pt-[84px]">
         <div className="mx-auto grid max-w-[1180px] grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-center gap-10 px-7">
           <div className="min-w-0">
+            <Image
+              src={appIcon}
+              alt="Lysomba"
+              width={120}
+              height={120}
+              priority
+              className="mb-7 block h-24 w-24 rounded-[26px] shadow-[0_20px_40px_-18px_rgba(23,26,46,0.4)] sm:h-[120px] sm:w-[120px] sm:rounded-[30px]"
+            />
             <div className="mb-[26px] inline-flex items-center gap-[9px] rounded-full border border-line bg-white py-2 pl-[13px] pr-4 shadow-card">
               <span className="block h-2 w-2 rounded-full bg-lime-dot" />
               <span className="text-[13.5px] font-semibold text-ink-700">

@@ -14,18 +14,23 @@ import appIcon from "../../../uploads/lysomba_icon_master.png";
 
 const CONTACT_EMAIL = "hkb.labs.contact@gmail.com";
 
-function GooglePlayButton({
+function StoreButton({
   label,
+  url,
+  hint,
   size = "md",
 }: {
   label: string;
+  url: string;
+  hint: string;
   size?: "md" | "lg";
 }) {
-  const pad = size === "lg" ? "px-[34px] py-[18px] text-[17px]" : "px-[22px] py-[17px] text-[16px]";
-  const cls = `inline-flex items-center justify-center gap-3 rounded-2xl bg-indigo font-display font-extrabold text-white shadow-cta whitespace-nowrap transition-colors hover:bg-indigo-dark ${pad}`;
-  if (PLAY_URL) {
+  const pad =
+    size === "lg" ? "px-[30px] py-4 text-[16px]" : "px-6 py-[15px] text-[15px]";
+  const cls = `inline-flex items-center justify-center gap-[10px] rounded-full bg-indigo font-sans font-semibold text-white shadow-cta whitespace-nowrap transition-colors hover:bg-indigo-dark ${pad}`;
+  if (url) {
     return (
-      <a href={PLAY_URL} target="_blank" rel="noopener" className={cls}>
+      <a href={url} target="_blank" rel="noopener" className={cls}>
         {label}
       </a>
     );
@@ -35,55 +40,69 @@ function GooglePlayButton({
       className={`${cls} cursor-default opacity-90`}
       role="link"
       aria-disabled="true"
-      title="Lien disponible à la sortie sur Google Play"
+      title={hint}
     >
       {label}
     </span>
   );
 }
 
-function IosButton({
+function GooglePlayButton({
   label,
-  size = "md",
+  size,
 }: {
   label: string;
   size?: "md" | "lg";
 }) {
-  const pad = size === "lg" ? "px-[34px] py-[18px] text-[17px]" : "px-[22px] py-[17px] text-[16px]";
-  const cls = `inline-flex items-center justify-center gap-3 rounded-2xl bg-indigo font-display font-extrabold text-white shadow-cta whitespace-nowrap transition-colors hover:bg-indigo-dark ${pad}`;
-  if (APPSTORE_URL) {
-    return (
-      <a href={APPSTORE_URL} target="_blank" rel="noopener" className={cls}>
-        {label}
-      </a>
-    );
-  }
   return (
-    <span
-      className={`${cls} cursor-default opacity-90`}
-      role="link"
-      aria-disabled="true"
-      title="Lien disponible à la sortie sur l'App Store"
-    >
-      {label}
+    <StoreButton
+      label={label}
+      url={PLAY_URL}
+      hint="Lien disponible à la sortie sur Google Play"
+      size={size}
+    />
+  );
+}
+
+function IosButton({ label, size }: { label: string; size?: "md" | "lg" }) {
+  return (
+    <StoreButton
+      label={label}
+      url={APPSTORE_URL}
+      hint="Lien disponible à la sortie sur l'App Store"
+      size={size}
+    />
+  );
+}
+
+const TILE_BG = [
+  "bg-[linear-gradient(160deg,#f2fbdb,#e3f4b4)]",
+  "bg-[linear-gradient(160deg,#fdecec,#f8d3d3)]",
+  "bg-[linear-gradient(160deg,#eef0fe,#d9ddfb)]",
+  "bg-[linear-gradient(160deg,#fdf1dc,#f8dfb4)]",
+  "bg-[linear-gradient(160deg,#f3ebdd,#e7d7bb)]",
+];
+
+function BrandName({ className = "" }: { className?: string }) {
+  return (
+    <span className={`font-display font-semibold text-ink ${className}`}>
+      Ly<span className="text-indigo">somba</span>
     </span>
   );
 }
 
 function FeatureIcon({ kind }: { kind: string }) {
   const wrap =
-    kind === "euro" || kind === "lang"
-      ? "bg-lime-50"
-      : "bg-indigo-50";
+    kind === "euro" || kind === "lang" ? "bg-lime-50" : "bg-indigo-50";
   return (
     <div
-      className={`mb-[22px] flex h-11 w-11 items-center justify-center rounded-[13px] ${wrap}`}
+      className={`mb-[22px] flex h-[46px] w-[46px] items-center justify-center rounded-[14px] ${wrap}`}
     >
       {kind === "check" && (
         <span className="block h-[9px] w-4 -translate-y-[2px] translate-x-[1px] rotate-[-45deg] border-b-[3.5px] border-l-[3.5px] border-indigo" />
       )}
       {kind === "euro" && (
-        <span className="font-display text-[17px] font-black text-lime-text">
+        <span className="font-display text-[20px] font-semibold text-lime-text">
           €
         </span>
       )}
@@ -95,11 +114,19 @@ function FeatureIcon({ kind }: { kind: string }) {
         </span>
       )}
       {kind === "lang" && (
-        <span className="font-display text-[13px] font-black text-lime-text">
+        <span className="font-display text-[13px] font-semibold text-lime-text">
           FR&nbsp;/&nbsp;EN
         </span>
       )}
     </div>
+  );
+}
+
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="mb-[14px] block text-[12.5px] font-bold uppercase tracking-[0.14em] text-indigo">
+      {children}
+    </span>
   );
 }
 
@@ -119,6 +146,9 @@ export default function Landing({ locale }: { locale: Locale }) {
     url: `${SITE_URL}/${locale}`,
   };
 
+  const navLink =
+    "hidden rounded-full px-[14px] py-[9px] text-[15px] font-medium text-ink-700 transition-colors hover:bg-soft md:inline-block";
+
   return (
     <div className="w-full overflow-x-clip">
       <script
@@ -127,42 +157,35 @@ export default function Landing({ locale }: { locale: Locale }) {
       />
 
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-[rgba(23,26,46,0.07)] bg-[rgba(251,251,253,0.85)] backdrop-blur-[14px]">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-[14px] gap-y-3 px-7 py-[14px]">
-          <Image
-            src={appIcon}
-            alt="Lysomba"
-            width={40}
-            height={40}
-            className="block rounded-[11px]"
-            priority
-          />
-          <span className="font-display text-[22px] font-black text-ink">
-            Lysomba
-          </span>
-          <nav className="ml-auto flex flex-wrap items-center justify-end gap-x-[22px] gap-y-3">
-            <a
-              href="#features"
-              className="text-[15px] font-semibold text-ink-nav transition-colors hover:text-indigo"
-            >
+      <header className="sticky top-0 z-50 border-b border-line bg-[rgba(251,250,247,0.86)] backdrop-blur-[14px]">
+        <div className="mx-auto flex min-h-[76px] max-w-[1180px] items-center gap-2 px-4 py-2 sm:gap-[14px] sm:px-7">
+          <a href={`/${locale}`} className="flex items-center gap-[11px]">
+            <Image
+              src={appIcon}
+              alt="Lysomba"
+              width={40}
+              height={40}
+              className="block rounded-[11px]"
+              priority
+            />
+            <BrandName className="text-[21px] tracking-[-0.01em] sm:text-[24px]" />
+          </a>
+          <nav className="ml-auto flex items-center gap-1">
+            <a href="#features" className={navLink}>
               {d.nav.features}
             </a>
-            <a
-              href="#how"
-              className="text-[15px] font-semibold text-ink-nav transition-colors hover:text-indigo"
-            >
+            <a href="#how" className={navLink}>
               {d.nav.how}
             </a>
-            <a
-              href="#faq"
-              className="text-[15px] font-semibold text-ink-nav transition-colors hover:text-indigo"
-            >
+            <a href="#faq" className={navLink}>
               {d.nav.faq}
             </a>
-            <LangSwitcher current={locale} />
+            <div className="mx-1 sm:mx-[10px]">
+              <LangSwitcher current={locale} />
+            </div>
             <a
               href="#download"
-              className="inline-flex items-center rounded-full bg-indigo px-[22px] py-[11px] text-[15px] font-bold text-white shadow-pill transition-colors hover:bg-indigo-dark"
+              className="inline-flex items-center rounded-full bg-indigo px-4 py-[11px] text-[14px] font-semibold text-white shadow-pill sm:px-[22px] sm:py-[12px] sm:text-[15px] transition-colors hover:bg-indigo-dark"
             >
               {d.nav.download}
             </a>
@@ -171,10 +194,10 @@ export default function Landing({ locale }: { locale: Locale }) {
       </header>
 
       {/* Hero */}
-      <section className="striped relative overflow-hidden border-b border-[rgba(23,26,46,0.08)]">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-end gap-12 px-7 pt-[88px]">
-          <div className="min-w-0 pb-[110px]">
-            <div className="mb-[26px] inline-flex items-center gap-[10px] rounded-full border border-[rgba(23,26,46,0.09)] bg-white py-2 pl-3 pr-4 shadow-card">
+      <section className="relative overflow-hidden bg-[radial-gradient(700px_520px_at_78%_40%,rgba(75,87,216,0.12),transparent_70%),radial-gradient(520px_380px_at_4%_100%,rgba(181,230,25,0.14),transparent_70%)] pb-[150px] pt-[84px]">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-[repeat(auto-fit,minmax(320px,1fr))] items-center gap-10 px-7">
+          <div className="min-w-0">
+            <div className="mb-[26px] inline-flex items-center gap-[9px] rounded-full border border-line bg-white py-2 pl-[13px] pr-4 shadow-card">
               <span className="block h-2 w-2 rounded-full bg-lime-dot" />
               <span className="text-[13.5px] font-semibold text-ink-700">
                 {d.hero.badgePrefix}
@@ -189,40 +212,25 @@ export default function Landing({ locale }: { locale: Locale }) {
                 {d.hero.badgeSuffix}
               </span>
             </div>
-            <h1 className="m-0 mb-[22px] font-display text-[clamp(38px,7vw,64px)] font-black leading-[1.02]">
+            <h1 className="m-0 mb-6 text-[clamp(46px,6.2vw,76px)] leading-[1.02] tracking-[-0.03em]">
               {d.hero.titleLine1}
               <br />
               {d.hero.titleLine2Pre}
-              <span className="text-indigo">{d.hero.titleAccent}</span>
-              {d.hero.titleLine2Post}
+              <em className="accent">
+                {d.hero.titleAccent}
+                {d.hero.titleLine2Post}
+              </em>
             </h1>
-            <p className="mb-[34px] max-w-[480px] text-[20px] leading-[1.55] text-ink-600">
+            <p className="max-w-[500px] text-[20px] leading-[1.6] text-ink-700">
               {d.hero.subtitle}
             </p>
-            <div className="mb-[26px] flex flex-wrap gap-[14px]">
-              <GooglePlayButton label={d.hero.ctaPrimary} />
-              <IosButton label={d.hero.ctaSecondary} />
-            </div>
-            <div className="flex flex-wrap items-center gap-x-[22px] gap-y-[10px] text-[14px] font-semibold text-ink-500">
-              {d.hero.microList.map((item, i) => (
-                <span key={item} className="flex items-center gap-x-[22px]">
-                  {i > 0 && (
-                    <span aria-hidden className="opacity-40">
-                      ·
-                    </span>
-                  )}
-                  <span>{item}</span>
-                </span>
-              ))}
-            </div>
           </div>
-          <div className="relative flex items-end justify-center">
-            <div className="absolute bottom-[-40px] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(75,87,216,0.16),transparent_66%)]" />
-            <div className="animate-floaty absolute left-[-28px] top-[96px] z-[3] rounded-2xl border border-[rgba(23,26,46,0.07)] bg-white px-[18px] py-[14px] shadow-float">
-              <div className="mb-1 text-[11px] font-bold uppercase tracking-[0.09em] text-ink-400">
+          <div className="relative flex justify-center">
+            <div className="animate-floaty absolute left-[6%] top-[90px] z-[3] rounded-2xl border border-line bg-white px-[18px] py-[14px] shadow-float">
+              <div className="mb-[3px] text-[11px] font-bold uppercase tracking-[0.09em] text-muted">
                 {d.hero.floatingLabel}
               </div>
-              <div className="font-display text-[24px] font-black text-indigo">
+              <div className="font-display text-[28px] font-semibold text-indigo">
                 {d.hero.floatingValue}
               </div>
             </div>
@@ -238,44 +246,64 @@ export default function Landing({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Proof band */}
-      <section className="bg-ink px-7 py-[26px] text-white">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap justify-between gap-x-[40px] gap-y-5">
-          {d.proof.map((item) => (
-            <span
-              key={item}
-              className="font-display text-[16px] font-bold text-white/55"
-            >
-              {item}
+      {/* Carte de téléchargement chevauchante */}
+      <div className="mx-auto max-w-[1180px] px-7">
+        <div
+          id="download"
+          className="relative z-[5] mx-auto -mt-[76px] flex max-w-[1080px] flex-wrap items-center gap-[18px] rounded-3xl border border-line bg-white px-[22px] py-5 shadow-float"
+        >
+          <div className="min-w-[260px] flex-1 pl-[6px]">
+            <small className="block text-[11.5px] font-bold uppercase tracking-[0.1em] text-muted">
+              {d.downloadCard.label}
+            </small>
+            <span className="font-display text-[22px] font-medium">
+              {d.downloadCard.title}
             </span>
+          </div>
+          <GooglePlayButton label={d.hero.ctaPrimary} size="lg" />
+          <IosButton label={d.hero.ctaSecondary} size="lg" />
+        </div>
+      </div>
+
+      {/* Stats */}
+      <section className="pb-2 pt-[84px]">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-2 gap-5 px-7 text-center md:grid-cols-4">
+          {d.stats.map((stat) => (
+            <div key={stat.label}>
+              <strong className="mb-[10px] block font-display text-[46px] font-semibold leading-none tracking-[-0.02em] text-indigo">
+                {stat.value}
+              </strong>
+              <span className="text-[14.5px] font-medium text-muted">
+                {stat.label}
+              </span>
+            </div>
           ))}
         </div>
       </section>
 
       {/* Features */}
-      <section id="features" className="mx-auto max-w-[1180px] px-7 pb-10 pt-[104px]">
-        <div className="mb-[56px] max-w-[640px]">
-          <div className="mb-4 text-[12.5px] font-bold uppercase tracking-[0.14em] text-indigo">
-            {d.features.eyebrow}
-          </div>
-          <h2 className="mb-[18px] text-[clamp(30px,4.5vw,46px)] font-black leading-[1.08]">
+      <section
+        id="features"
+        className="mx-auto max-w-[1180px] px-7 pb-[88px] pt-[88px]"
+      >
+        <div className="mb-12 max-w-[640px]">
+          <Eyebrow>{d.features.eyebrow}</Eyebrow>
+          <h2 className="text-[clamp(32px,4.2vw,46px)] leading-[1.08] tracking-[-0.025em]">
             {d.features.title}
           </h2>
-          <p className="text-[18px] leading-[1.6] text-ink-600">
+          <p className="mt-[14px] max-w-[560px] text-[18px] leading-[1.6] text-ink-700">
             {d.features.lead}
           </p>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[22px]">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-[22px]">
           {d.features.cards.map((card) => (
             <div
               key={card.title}
-              className="rounded-3xl border border-[rgba(23,26,46,0.08)] bg-white p-8 transition-[transform,border-color] duration-150 hover:-translate-y-[3px] hover:border-indigo"
+              className="rounded-2xl border border-line/80 bg-white p-[30px] shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-[3px] hover:border-indigo/40 hover:shadow-float"
             >
               <FeatureIcon kind={card.icon} />
-              <h3 className="mb-[10px] text-[21px] font-extrabold">
-                {card.title}
-              </h3>
-              <p className="text-[15.5px] leading-[1.6] text-ink-600">
+              <h3 className="mb-[10px] text-[22px]">{card.title}</h3>
+              <p className="text-[15.5px] leading-[1.6] text-ink-700">
                 {card.text}
               </p>
             </div>
@@ -283,27 +311,57 @@ export default function Landing({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Stores */}
-      <section className="mx-auto max-w-[1180px] px-7 py-16">
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-end gap-12 overflow-hidden rounded-[36px] bg-indigo-100 px-7 pt-16">
-          <div className="min-w-0 pb-[76px] pl-10 pr-5">
-            <div className="mb-4 text-[12.5px] font-bold uppercase tracking-[0.14em] text-indigo">
-              {d.stores.eyebrow}
+      {/* Rayons */}
+      <section className="mx-auto max-w-[1180px] px-7 pb-6">
+        <div className="mb-12">
+          <Eyebrow>{d.aisles.eyebrow}</Eyebrow>
+          <h2 className="text-[clamp(32px,4.2vw,46px)] leading-[1.08] tracking-[-0.025em]">
+            {d.aisles.title}
+          </h2>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(170px,1fr))] gap-4">
+          {d.aisles.items.map((item, i) => (
+            <div
+              key={item.name}
+              className={`relative flex min-h-[190px] flex-col justify-end overflow-hidden rounded-2xl border border-line/80 p-5 transition-[transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:shadow-float ${TILE_BG[i % TILE_BG.length]}`}
+            >
+              <span className="absolute left-5 top-[18px] font-display text-[15px] italic text-ink/45">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mb-1 text-[22px] leading-[1.1]">{item.name}</h3>
+              <small className="text-[13px] font-medium text-muted">
+                {item.sub}
+              </small>
+              <span
+                aria-hidden
+                className="absolute bottom-[14px] right-[14px] flex h-[34px] w-[34px] items-center justify-center rounded-full bg-white text-[15px] shadow-card"
+              >
+                →
+              </span>
             </div>
-            <h2 className="mb-5 text-[clamp(28px,4.2vw,42px)] font-black leading-[1.1]">
+          ))}
+        </div>
+      </section>
+
+      {/* Stores */}
+      <section className="mx-auto max-w-[1180px] px-7 pb-6 pt-6">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] items-end gap-10 overflow-hidden rounded-[32px] border border-indigo/10 bg-indigo-100 pl-6 pr-6 pt-12 md:pl-14 md:pr-7 md:pt-16">
+          <div className="min-w-0 pb-12 md:pb-[70px]">
+            <Eyebrow>{d.stores.eyebrow}</Eyebrow>
+            <h2 className="text-[clamp(30px,4.2vw,46px)] leading-[1.08] tracking-[-0.025em]">
               {d.stores.title}
             </h2>
-            <p className="mb-[30px] text-[17.5px] leading-[1.65] text-ink-600">
+            <p className="mb-7 mt-[18px] text-[18px] leading-[1.6] text-ink-700">
               {d.stores.lead}
             </p>
             <div className="flex flex-wrap gap-[10px]">
               {d.stores.chips.map((chip) => (
                 <span
                   key={chip.label}
-                  className={`rounded-full px-4 py-[9px] text-[14px] font-semibold ${
+                  className={`rounded-full border px-4 py-[9px] text-[14px] font-semibold ${
                     chip.active
-                      ? "bg-indigo text-white"
-                      : "border border-[rgba(23,26,46,0.09)] bg-white text-ink-700"
+                      ? "border-indigo bg-indigo text-white"
+                      : "border-line bg-white text-ink-700"
                   }`}
                 >
                   {chip.label}
@@ -317,59 +375,52 @@ export default function Landing({ locale }: { locale: Locale }) {
               alt={d.stores.screenAlt}
               placeholder="blur"
               sizes="(max-width: 480px) 78vw, 306px"
-              className="block w-[min(306px,78vw)] translate-y-[6px] rounded-[34px] shadow-shot"
+              className="block h-[400px] w-[min(306px,78vw)] translate-y-[6px] rounded-t-[34px] object-cover object-top shadow-shot"
             />
           </div>
         </div>
       </section>
 
       {/* Steps */}
-      <section id="how" className="mx-auto max-w-[1180px] px-7 pb-24 pt-14">
-        <h2 className="mb-[52px] text-center text-[clamp(28px,4.2vw,42px)] font-black">
-          {d.steps.title}
-        </h2>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[22px]">
-          {d.steps.items.map((step, i) => {
-            const bar = ["border-indigo", "border-lime-brand", "border-[rgba(23,26,46,0.15)]"][i];
-            const num = ["text-indigo", "text-lime-text-alt", "text-ink"][i];
-            return (
-              <div key={step.num} className={`border-t-[3px] pt-[26px] ${bar}`}>
-                <div className={`mb-3 font-display text-[15px] font-black ${num}`}>
-                  {step.num}
-                </div>
-                <h3 className="mb-[10px] text-[22px] font-extrabold">
-                  {step.title}
-                </h3>
-                <p className="text-[15.5px] leading-[1.6] text-ink-600">
-                  {step.text}
-                </p>
+      <section id="how" className="mx-auto max-w-[1180px] px-7 pb-24 pt-[72px]">
+        <div className="mb-12 text-center">
+          <h2 className="text-[clamp(32px,4.2vw,46px)] leading-[1.08] tracking-[-0.025em]">
+            {d.steps.title}
+          </h2>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[26px]">
+          {d.steps.items.map((step) => (
+            <div key={step.num} className="border-t-[1.5px] border-ink pt-6">
+              <div className="mb-[10px] font-display text-[30px] italic text-indigo">
+                {step.num}
               </div>
-            );
-          })}
+              <h3 className="mb-2 text-[24px]">{step.title}</h3>
+              <p className="text-[15.5px] leading-[1.6] text-ink-700">
+                {step.text}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* FAQ */}
-      <section
-        id="faq"
-        className="border-y border-[rgba(23,26,46,0.07)] bg-white"
-      >
-        <div className="mx-auto max-w-[900px] px-7 py-[88px]">
-          <h2 className="mb-10 text-[clamp(27px,4vw,38px)] font-black">
+      <section id="faq" className="border-y border-line bg-white">
+        <div className="mx-auto max-w-[860px] px-7 py-[88px]">
+          <h2 className="mb-[34px] text-[clamp(32px,4.2vw,46px)] leading-[1.08] tracking-[-0.025em]">
             {d.faq.title}
           </h2>
-          <div className="flex flex-col gap-2">
+          <div>
             {d.faq.items.map((item, i) => (
               <div
                 key={item.q}
                 className={`py-6 ${
-                  i < d.faq.items.length - 1
-                    ? "border-b border-[rgba(23,26,46,0.08)]"
-                    : ""
+                  i < d.faq.items.length - 1 ? "border-b border-line" : ""
                 }`}
               >
-                <h3 className="mb-2 text-[19px] font-extrabold">{item.q}</h3>
-                <p className="text-[16px] leading-[1.6] text-ink-600">
+                <h3 className="mb-[6px] font-sans text-[18px] font-bold tracking-normal">
+                  {item.q}
+                </h3>
+                <p className="text-[16px] leading-[1.6] text-ink-700">
                   {item.a}
                 </p>
               </div>
@@ -379,24 +430,21 @@ export default function Landing({ locale }: { locale: Locale }) {
       </section>
 
       {/* Final CTA */}
-      <section
-        id="download"
-        className="striped border-t border-[rgba(23,26,46,0.08)]"
-      >
+      <section className="bg-[radial-gradient(640px_360px_at_50%_0%,rgba(75,87,216,0.1),transparent_70%)]">
         <div className="mx-auto max-w-[900px] px-7 py-[100px] text-center">
           <Image
             src={appIcon}
             alt="Lysomba"
             width={78}
             height={78}
-            className="mx-auto mb-[28px] rounded-[20px] shadow-[0_20px_40px_-16px_rgba(23,26,46,0.42)]"
+            className="mx-auto mb-[26px] rounded-[20px] shadow-[0_20px_40px_-16px_rgba(23,26,46,0.4)]"
           />
-          <h2 className="mb-[18px] text-[clamp(32px,5.5vw,50px)] font-black leading-[1.06]">
+          <h2 className="mb-4 text-[clamp(36px,5.2vw,56px)] leading-[1.06] tracking-[-0.025em]">
             {d.downloadCta.titleLine1}
             <br />
-            <span className="text-indigo">{d.downloadCta.titleAccent}</span>
+            <em className="accent">{d.downloadCta.titleAccent}</em>
           </h2>
-          <p className="mx-auto mb-9 max-w-[520px] text-[19px] leading-[1.6] text-ink-600">
+          <p className="mx-auto mb-[34px] max-w-[520px] text-[19px] leading-[1.6] text-ink-700">
             {d.downloadCta.lead}
           </p>
           <div className="flex flex-wrap justify-center gap-[14px]">
@@ -407,8 +455,8 @@ export default function Landing({ locale }: { locale: Locale }) {
       </section>
 
       {/* Footer */}
-      <footer className="bg-ink text-white/60">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-8 gap-y-5 px-7 py-10">
+      <footer className="border-t border-line bg-white text-muted">
+        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-[30px] gap-y-[18px] px-7 py-9">
           <div className="flex items-center gap-3">
             <Image
               src={appIcon}
@@ -417,9 +465,7 @@ export default function Landing({ locale }: { locale: Locale }) {
               height={30}
               className="block rounded-[9px]"
             />
-            <span className="font-display text-[17px] font-black text-white">
-              Lysomba
-            </span>
+            <BrandName className="text-[20px]" />
           </div>
           <span className="text-[14px]">
             {d.footer.madePrefix}
@@ -427,39 +473,35 @@ export default function Landing({ locale }: { locale: Locale }) {
               href={HKB_URL}
               target="_blank"
               rel="noopener"
-              className="font-bold text-lime-brand hover:text-lime-hover"
+              className="font-bold text-indigo hover:text-indigo-dark"
             >
               {d.footer.madeBrand}
             </a>
             {d.footer.madeSuffix}
           </span>
-          <div className="ml-auto flex flex-wrap gap-x-[26px] gap-y-[14px] text-[14px]">
+          <div className="ml-auto flex flex-wrap gap-x-6 gap-y-[14px] text-[14px]">
             <a
               href={HKB_PRIVACY_URL}
               target="_blank"
               rel="noopener"
-              className="font-semibold text-white/60 hover:text-lime-brand"
+              className="font-semibold text-ink-700 hover:text-indigo"
             >
               {d.footer.privacy}
             </a>
             <a
               href={`/${locale}/legal`}
-              className="font-semibold text-white/60 hover:text-lime-brand"
+              className="font-semibold text-ink-700 hover:text-indigo"
             >
               {d.footer.legal}
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="font-semibold text-white/60 hover:text-lime-brand"
+              className="font-semibold text-ink-700 hover:text-indigo"
             >
               {d.footer.contact}
             </a>
           </div>
-          <a
-            href={`/${alt}`}
-            hrefLang={alt}
-            className="sr-only"
-          >
+          <a href={`/${alt}`} hrefLang={alt} className="sr-only">
             {alt === "fr" ? "Version française" : "English version"}
           </a>
         </div>

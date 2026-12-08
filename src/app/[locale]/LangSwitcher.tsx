@@ -16,7 +16,7 @@ export default function LangSwitcher({ current }: { current: Locale }) {
 
   return (
     <div
-      className="flex items-center rounded-full border border-[rgba(75,87,216,0.16)] bg-indigo-50 p-[3px]"
+      className="flex items-center rounded-full border border-line bg-white p-[3px]"
       role="group"
       aria-label="Language"
     >
@@ -28,8 +28,8 @@ export default function LangSwitcher({ current }: { current: Locale }) {
             type="button"
             onClick={() => choose(l)}
             aria-pressed={active}
-            className={`cursor-pointer rounded-full px-[13px] py-[7px] font-display text-[13.5px] font-black tracking-[0.03em] transition-colors ${
-              active ? "bg-indigo text-white" : "bg-transparent text-ink-tab"
+            className={`cursor-pointer rounded-full px-3 py-[6px] font-sans text-[13px] font-bold transition-colors ${
+              active ? "bg-indigo text-white" : "bg-transparent text-muted"
             }`}
           >
             {localeLabels[l]}

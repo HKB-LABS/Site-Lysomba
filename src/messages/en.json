@@ -20,17 +20,31 @@
     "subtitle": "Lysomba files every item under the right aisle of your store. One clean walk through the shop, and the total adds itself up as you go.",
     "ctaPrimary": "Get it on Google Play",
     "ctaSecondary": "Download on the App Store",
-    "microList": ["Free", "No sign-up", "Works offline", "English & French"],
     "floatingLabel": "Live total",
     "floatingValue": "45,70 €",
     "screenAlt": "Lysomba list sorted by aisle"
   },
-  "proof": [
-    "Automatic aisle sorting",
-    "Your own stores",
-    "Prices & live total",
-    "Reusable templates",
-    "English & French"
+  "downloadCard": {
+    "label": "Free to download",
+    "title": "Get Lysomba on your phone"
+  },
+  "stats": [
+    {
+      "value": "€0",
+      "label": "Free, no subscription"
+    },
+    {
+      "value": "0",
+      "label": "Accounts to create"
+    },
+    {
+      "value": "2",
+      "label": "Languages: English and French"
+    },
+    {
+      "value": "100%",
+      "label": "Works offline"
+    }
   ],
   "features": {
     "eyebrow": "Features",
@@ -59,16 +73,57 @@
       }
     ]
   },
+  "aisles": {
+    "eyebrow": "Aisles",
+    "title": "In the order of your route",
+    "items": [
+      {
+        "name": "Fruit & Vegetables",
+        "sub": "First aisle"
+      },
+      {
+        "name": "Butcher",
+        "sub": "Meat & poultry"
+      },
+      {
+        "name": "Dairy",
+        "sub": "Chilled"
+      },
+      {
+        "name": "Pantry",
+        "sub": "Shelf staples"
+      },
+      {
+        "name": "Bakery",
+        "sub": "Before the checkout"
+      }
+    ]
+  },
   "stores": {
     "eyebrow": "Your stores",
     "title": "Your supermarket isn't laid out like mine",
     "lead": "Save your stores and the order of their aisles. Lysomba then sorts your list in the exact order of your route — from the first aisle to the checkout.",
     "chips": [
-      { "label": "Fruit & Vegetables", "active": false },
-      { "label": "Butcher", "active": true },
-      { "label": "Dairy", "active": false },
-      { "label": "Pantry", "active": false },
-      { "label": "Bakery", "active": false }
+      {
+        "label": "Fruit & Vegetables",
+        "active": false
+      },
+      {
+        "label": "Butcher",
+        "active": true
+      },
+      {
+        "label": "Dairy",
+        "active": false
+      },
+      {
+        "label": "Pantry",
+        "active": false
+      },
+      {
+        "label": "Bakery",
+        "active": false
+      }
     ],
     "screenAlt": "Lysomba lists screen"
   },

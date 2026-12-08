@@ -174,14 +174,14 @@ export default async function LegalPage({
       >
         ← {c.back}
       </Link>
-      <h1 className="mb-2 mt-6 text-[clamp(30px,5vw,42px)] font-black">
+      <h1 className="mb-2 mt-6 text-[clamp(30px,5vw,42px)] font-medium">
         {c.title}
       </h1>
       <p className="mb-12 text-[14px] text-ink-500">{c.updated}</p>
       <div className="flex flex-col gap-10">
         {c.sections.map((s) => (
           <section key={s.h}>
-            <h2 className="mb-3 text-[20px] font-extrabold">{s.h}</h2>
+            <h2 className="mb-3 text-[20px] font-semibold">{s.h}</h2>
             <p className="text-[16px] leading-[1.65] text-ink-600 [&_a]:font-semibold [&_a]:text-indigo hover:[&_a]:text-indigo-dark">
               {s.body}
             </p>

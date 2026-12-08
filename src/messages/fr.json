@@ -20,17 +20,31 @@
     "subtitle": "Lysomba classe automatiquement chaque article dans le bon rayon de votre magasin. Un seul passage dans les allées, et le total qui se calcule tout seul.",
     "ctaPrimary": "Télécharger sur Google Play",
     "ctaSecondary": "Télécharger sur l'App Store",
-    "microList": ["Gratuit", "Sans inscription", "Hors ligne", "Français & English"],
     "floatingLabel": "Total en direct",
     "floatingValue": "45,70 €",
     "screenAlt": "Liste triée par rayon dans Lysomba"
   },
-  "proof": [
-    "Tri automatique par rayon",
-    "Magasins personnalisés",
-    "Prix & total en direct",
-    "Modèles réutilisables",
-    "Français & English"
+  "downloadCard": {
+    "label": "Disponible gratuitement",
+    "title": "Installez Lysomba sur votre téléphone"
+  },
+  "stats": [
+    {
+      "value": "0 €",
+      "label": "Gratuit, sans abonnement"
+    },
+    {
+      "value": "0",
+      "label": "Compte à créer"
+    },
+    {
+      "value": "2",
+      "label": "Langues : français et anglais"
+    },
+    {
+      "value": "100 %",
+      "label": "Utilisable hors ligne"
+    }
   ],
   "features": {
     "eyebrow": "Fonctionnalités",
@@ -59,16 +73,57 @@
       }
     ]
   },
+  "aisles": {
+    "eyebrow": "Rayons",
+    "title": "Dans l'ordre de votre parcours",
+    "items": [
+      {
+        "name": "Fruits et Légumes",
+        "sub": "Premier rayon"
+      },
+      {
+        "name": "Boucherie",
+        "sub": "Viandes & volailles"
+      },
+      {
+        "name": "Produits Laitiers",
+        "sub": "Frais"
+      },
+      {
+        "name": "Épicerie Salée",
+        "sub": "Placards"
+      },
+      {
+        "name": "Boulangerie",
+        "sub": "Avant la caisse"
+      }
+    ]
+  },
   "stores": {
     "eyebrow": "Vos magasins",
     "title": "Votre supermarché n'a pas le même plan que le mien",
     "lead": "Enregistrez vos magasins et l'ordre de leurs rayons. Lysomba trie ensuite votre liste dans l'ordre exact de votre parcours — du premier rayon à la caisse.",
     "chips": [
-      { "label": "Fruits et Légumes", "active": false },
-      { "label": "Boucherie", "active": true },
-      { "label": "Produits Laitiers", "active": false },
-      { "label": "Épicerie Salée", "active": false },
-      { "label": "Boulangerie", "active": false }
+      {
+        "label": "Fruits et Légumes",
+        "active": false
+      },
+      {
+        "label": "Boucherie",
+        "active": true
+      },
+      {
+        "label": "Produits Laitiers",
+        "active": false
+      },
+      {
+        "label": "Épicerie Salée",
+        "active": false
+      },
+      {
+        "label": "Boulangerie",
+        "active": false
+      }
     ],
     "screenAlt": "Écran Mes listes de Lysomba"
   },

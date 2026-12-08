@@ -163,12 +163,12 @@ export default function Landing({ locale }: { locale: Locale }) {
             <Image
               src={appIcon}
               alt="Lysomba"
-              width={40}
-              height={40}
-              className="block rounded-[11px]"
+              width={80}
+              height={80}
+              className="block h-12 w-12 rounded-[14px] sm:h-20 sm:w-20 sm:rounded-[22px]"
               priority
             />
-            <BrandName className="text-[21px] tracking-[-0.01em] sm:text-[24px]" />
+            <BrandName className="text-[21px] tracking-[-0.01em] sm:text-[30px]" />
           </a>
           <nav className="ml-auto flex items-center gap-1">
             <a href="#features" className={navLink}>

@@ -21,8 +21,8 @@ export const PLAY_URL = process.env.NEXT_PUBLIC_PLAY_URL ?? "";
 export const APPSTORE_URL = process.env.NEXT_PUBLIC_APPSTORE_URL ?? "";
 
 // Site éditeur HKB Labs.
-export const HKB_URL = "https://britomyck.github.io/HKB-Labs-site/index.html";
-export const HKB_PRIVACY_URL = "https://britomyck.github.io/HKB-Labs-site/privacy.html";
+export const HKB_URL = "https://www.hkb-labs.com";
+export const HKB_PRIVACY_URL = "https://www.hkb-labs.com/privacy.html";
 
 // Balises hreflang : pour un chemin donné (ex. "" pour l'accueil),
 // renvoie l'URL équivalente dans chaque langue.
